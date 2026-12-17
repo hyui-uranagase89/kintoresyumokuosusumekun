@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>筋トレ種目おすすめ君</title>
+  <meta name="theme-color" content="#ff6b35">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="筋トレ君">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <h1>筋トレ種目おすすめ君</h1>
+    <button id="logoutBtn" class="link-btn hidden">ログアウト</button>
+  </header>
+
+  <!-- ログイン -->
+  <main id="authView" class="view hidden">
+    <div class="card">
+      <h2 id="authTitle">ログイン</h2>
+      <form id="authForm">
+        <label>メールアドレス<input type="email" id="email" required autocomplete="email"></label>
+        <label>パスワード（6文字以上）<input type="password" id="password" required minlength="6" autocomplete="current-password"></label>
+        <button type="submit" class="btn primary" id="authSubmit">ログイン</button>
+      </form>
+      <p class="center"><button id="authToggle" class="link-btn">はじめての方はこちら（新規登録）</button></p>
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </main>
+
+  <!-- アプリ本体 -->
+  <main id="appView" class="view hidden">
+    <section id="tab-search" class="tab">
+      <div class="card">
+        <h2>今日はどこを鍛える？</h2>
+        <div id="partChips" class="chips"></div>
+        <h2>使える器具は？（複数OK）</h2>
+        <div id="equipChips" class="chips"></div>
+      </div>
+      <p id="resultCount" class="sub"></p>
+      <ul id="resultList" class="list"></ul>
+    </section>
+
+    <section id="tab-fav" class="tab hidden">
+      <div class="card">
+        <h2>マイ種目表</h2>
+        <p class="sub">★を付けた種目と、今月の合計回数です。</p>
+      </div>
+      <ul id="favList" class="list"></ul>
+    </section>
+
+    <section id="tab-log" class="tab hidden">
+      <div class="card">
+        <h2>今月の記録</h2>
+        <p class="big" id="monthTotal">0回</p>
+      </div>
+      <ul id="logList" class="list"></ul>
+    </section>
+  </main>
+
+  <nav id="tabbar" class="tabbar hidden">
+    <button data-tab="search" class="active">🔍<span>さがす</span></button>
+    <button data-tab="fav">★<span>マイ種目表</span></button>
+    <button data-tab="log">📝<span>記録</span></button>
+  </nav>
+
+  <!-- 種目の詳細 -->
+  <div id="sheet" class="sheet hidden">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <h2 id="dName"></h2>
+        <button class="icon-btn" data-close aria-label="閉じる">✕</button>
+      </div>
+      <p id="dMeta" class="sub"></p>
+      <button id="favBtn" class="btn ghost"></button>
+      <h3>やり方</h3>
+      <ol id="dSteps"></ol>
+      <p id="dTip" class="tip"></p>
+
+      <h3>記録する</h3>
+      <form id="logForm" class="log-form">
+        <label>回数<input type="number" id="reps" inputmode="numeric" min="1" value="10" required></label>
+        <label>セット<input type="number" id="sets" inputmode="numeric" min="1" value="3" required></label>
+        <label>重さkg<input type="number" id="weight" inputmode="decimal" min="0" step="0.5" placeholder="なし"></label>
+        <button type="submit" class="btn primary full">記録する</button>
+      </form>
+      <p id="logMsg" class="msg"></p>
+      <p class="sub">今月の合計：<strong id="dMonth">0回</strong></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js?v=1"></script>
+  <script src="exercises.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
