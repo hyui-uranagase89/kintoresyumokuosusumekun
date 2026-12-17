@@ -114,6 +114,8 @@
     })));
 
     const list = EXERCISES.filter((e) => e.part === state.part && state.equips.has(e.equip) && (!e.bench || state.equips.has("フラットベンチ")));
+    // フラットベンチを選んでいるときは、ベンチを使う種目を先に並べる
+    if (state.equips.has("フラットベンチ")) list.sort((a, b) => (b.bench ? 1 : 0) - (a.bench ? 1 : 0));
     $("resultCount").textContent = `おすすめ ${list.length}種目（押すとやり方と記録）`;
     renderList($("resultList"), list, "器具を選ぶと種目が出てきます");
   }
