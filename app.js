@@ -1,6 +1,7 @@
 (function () {
   const sb = supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_KEY);
   const $ = (id) => document.getElementById(id);
+  const equipText = (e) => e.equip + (e.bench ? "＋ベンチ" : "");
   const byId = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 
   const state = {
@@ -112,7 +113,7 @@
       renderSearch();
     })));
 
-    const list = EXERCISES.filter((e) => e.part === state.part && state.equips.has(e.equip));
+    const list = EXERCISES.filter((e) => e.part === state.part && state.equips.has(e.equip) && (!e.bench || state.equips.has("フラットベンチ")));
     $("resultCount").textContent = `おすすめ ${list.length}種目（押すとやり方と記録）`;
     renderList($("resultList"), list, "器具を選ぶと種目が出てきます");
   }
@@ -125,7 +126,7 @@
       li.className = "item";
       const t = monthTotalOf(e.id);
       li.innerHTML = `<div><div class="name">${state.favs.has(e.id) ? "★ " : ""}${esc(e.name)}</div>
-        <div class="meta">${esc(e.part)}・${esc(e.equip)}・${esc(e.level)}</div></div>
+        <div class="meta">${esc(e.part)}・${esc(equipText(e))}・${esc(e.level)}</div></div>
         <div class="right">${t || showZero ? "今月 " + t + "回" : "›"}</div>`;
       li.onclick = () => openSheet(e.id);
       ul.appendChild(li);
@@ -173,7 +174,7 @@
     const e = byId[id];
     state.current = e;
     $("dName").textContent = e.name;
-    $("dMeta").textContent = `${e.part}・${e.equip}・${e.level}`;
+    $("dMeta").textContent = `${e.part}・${equipText(e)}・${e.level}`;
     $("dSteps").innerHTML = e.steps.map((s) => `<li>${esc(s)}</li>`).join("");
     $("dTip").textContent = "ポイント：" + e.tip;
     $("logMsg").textContent = "";
